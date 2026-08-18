@@ -1,0 +1,243 @@
+/* ================================================= */
+/* ================= HERO ========================== */
+/* ================================================= */
+
+.hero {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    padding: 220px 20px 170px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 950px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: 52px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #f1f5f9;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    margin-top: 45px;
+}
+
+.btn {
+    display: inline-block;
+    margin: 0 12px;
+    padding: 14px 40px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn.primary {
+    background: #ffffff;
+    color: #1e3a8a;
+    box-shadow: 0 15px 35px rgba(255,255,255,0.35);
+}
+
+.btn.primary:hover {
+    background: #f1f5f9;
+    transform: translateY(-4px);
+}
+
+.btn.secondary {
+    background: #0ea5e9;
+    color: #ffffff;
+    box-shadow: 0 15px 35px rgba(14,165,233,0.4);
+}
+
+.btn.secondary:hover {
+    background: #0284c7;
+    transform: translateY(-4px);
+}
+
+.white-btn {
+    background: #ffffff;
+    color: #1e3a8a;
+}
+
+.white-btn:hover {
+    background: #f1f5f9;
+    transform: translateY(-4px);
+}
+
+/* ================================================= */
+/* ================= COMMON SECTION =============== */
+/* ================================================= */
+
+section {
+    padding: 120px 20px;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 36px;
+    margin-bottom: 70px;
+    color: #0f172a;
+}
+
+/* ================================================= */
+/* ================= SECURITY INDICATORS ========== */
+/* ================================================= */
+
+.indicators {
+    background: #f8fafc;
+}
+
+.indicator-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 36px;
+}
+
+.indicator-card {
+    background: #ffffff;
+    padding: 42px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    font-size: 17px;
+    font-weight: 500;
+    color: #1e293b;
+    transition: 
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        color 0.3s ease;
+}
+
+.indicator-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 55px rgba(99, 102, 241, 0.15);
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+/* ================================================= */
+/* ================= STATS ========================= */
+/* ================================================= */
+
+.stats-section {
+    background: #ffffff;
+}
+
+.stats-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+.stat h2 {
+    font-size: 38px;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.stat p {
+    color: #64748b;
+}
+
+/* ================================================= */
+/* ================= OVERVIEW ====================== */
+/* ================================================= */
+
+.overview {
+    background: #ffffff;
+}
+
+.overview-container,
+.why-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 36px;
+}
+
+.overview-card,
+.why-card {
+    background: #ffffff;
+    padding: 42px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.35s ease;
+}
+
+.overview-card:hover,
+.why-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 55px rgba(99, 102, 241, 0.15);
+    border-color: #2563eb;
+}
+
+.overview-card h3,
+.why-card h3 {
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.overview-card p,
+.why-card p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* ================================================= */
+/* ================= CTA =========================== */
+/* ================================================= */
+
+.cta {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    padding: 160px 20px;
+}
+
+.cta h2 {
+    font-size: 40px;
+}
+
+.cta p {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #f1f5f9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ================================================= */
+/* ================= RESPONSIVE ==================== */
+/* ================================================= */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+
+    .indicator-card,
+    .overview-card,
+    .why-card {
+        padding: 30px;
+    }
+}
+

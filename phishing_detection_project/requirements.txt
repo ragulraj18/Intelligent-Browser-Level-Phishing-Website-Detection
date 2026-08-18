@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+xgboost
+requests
+tldextract
+joblib
+shap
+python-whois
+Flask
+tldextract
+lightgbm
+publicsuffix2

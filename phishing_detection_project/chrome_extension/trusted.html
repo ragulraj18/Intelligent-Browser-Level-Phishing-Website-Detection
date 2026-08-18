@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- ✅ Responsive fix -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Manage Trusted Sites</title>
+  <link rel="stylesheet" href="trusted.css" />
+</head>
+<body>
+
+  <div class="page">
+    <div class="card">
+      <h1>Trusted Websites</h1>
+      <p class="subtitle">
+        These websites were temporarily allowed after you chose to proceed.
+        Protection will automatically resume after expiry.
+      </p>
+
+      <div class="controls">
+
+        <!-- ✅ accessibility -->
+        <label for="search-box" class="hidden">Search trusted domains</label>
+        <input
+          type="text"
+          id="search-box"
+          placeholder="Search trusted domains..."
+          autocomplete="off"
+        />
+
+        <!-- ✅ accessibility -->
+        <label for="filter-select" class="hidden">Filter trusted sites</label>
+        <select id="filter-select">
+          <option value="all">All</option>
+          <option value="expiring">Expiring soon (≤ 24h)</option>
+          <option value="long">Long-term trust (≥ 7 days)</option>
+        </select>
+
+      </div>
+
+      <ul id="site-list" role="list"></ul>
+
+      <!-- ✅ hidden by default -->
+      <div id="empty" class="empty" style="display:none;">
+        ✅ No trusted websites added yet.
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ defer for performance -->
+  <script src="trusted.js" defer></script>
+</body>
+</html>

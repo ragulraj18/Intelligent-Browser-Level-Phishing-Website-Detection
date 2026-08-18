@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FAQ | PhishGuard</title>
+
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/faq.css">
+
+</head>
+<body>
+
+<header>
+<div class="nav-container">
+<div class="logo">🔐 PhishGuard</div>
+
+<nav>
+<a href="/index.html">Home</a>
+<a href="/features.html">Features</a>
+<a href="/faq.html" class="active">FAQ</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+</nav>
+
+</div>
+</header>
+
+<section class="page">
+
+<h1>Frequently Asked Questions</h1>
+<p>Ask phishing questions and see recent queries.</p>
+
+<div class="faq-form-card">
+<h2>Ask a Question</h2>
+
+<form id="form">
+<input name="name" placeholder="Your Name" required>
+<input name="email" placeholder="Your Email" required>
+<textarea name="question" placeholder="Your Question" required></textarea>
+<button type="submit">Submit Question</button>
+</form>
+</div>
+
+<h2 class="recent-title">Recent Questions</h2>
+<div id="faq"></div>
+
+</section>
+
+<footer>© 2026 PhishGuard. All rights reserved.</footer>
+
+
+<script>
+
+async function loadFAQ(){
+try{
+const res = await fetch("/questions");
+const data = await res.json();
+
+const box=document.getElementById("faq");
+box.innerHTML="";
+
+if(data.length===0){
+box.innerHTML="<p>No questions yet</p>";
+return;
+}
+
+data.forEach(q=>{
+box.innerHTML+=`
+<div class="faq-item">
+<b>Q:</b> ${q.question}<br>
+<small>Asked by ${q.name}</small>
+</div>`;
+});
+
+}catch{
+document.getElementById("faq").innerHTML=
+"<p style='color:red'>Server not running</p>";
+}
+}
+
+loadFAQ();
+
+document.getElementById("form")
+.addEventListener("submit",async e=>{
+e.preventDefault();
+
+const data={
+name:e.target.name.value,
+email:e.target.email.value,
+question:e.target.question.value
+};
+
+const res=await fetch("/submit-question",{
+method:"POST",
+headers:{ "Content-Type":"application/json" },
+body:JSON.stringify(data)
+});
+
+const result=await res.json();
+
+if(result.success){
+alert("Question submitted");
+e.target.reset();
+loadFAQ();
+}else{
+alert("Error submitting");
+}
+});
+
+</script>
+
+</body>
+</html>

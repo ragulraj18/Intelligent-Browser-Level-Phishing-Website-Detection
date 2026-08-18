@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact | PhishGuard</title>
+
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/contact.css">
+
+</head>
+<body>
+
+<header>
+<div class="nav-container">
+<div class="logo">🔐 PhishGuard</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="features.html">Features</a>
+<a href="faq.html">FAQ</a>
+<a href="about.html">About</a>
+<a href="contact.html" class="active">Contact</a>
+</nav>
+</div>
+</header>
+
+
+<section class="contact-page">
+
+<h1>Contact Us</h1>
+
+<div class="contact-grid">
+
+
+<!-- FORM -->
+<div class="contact-form">
+
+<form id="contactForm">
+
+<input name="name" placeholder="Your Name" required>
+<input name="email" placeholder="Your Email" required>
+<textarea name="message" placeholder="Your Message" required></textarea>
+
+<button type="submit">Send Message</button>
+
+<div id="formMessage"></div>
+
+</form>
+
+</div>
+
+
+
+<!-- MAP -->
+<div class="map-box">
+<iframe src="https://maps.google.com/maps?q=Ramco%20Institute%20of%20Technology&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+</div>
+
+
+</div>
+</section>
+
+
+<footer>
+    <p>© 2026 PhishGuard. All rights reserved.</p>
+</footer>
+
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit",async e=>{
+e.preventDefault();
+
+const msg=document.getElementById("formMessage");
+msg.textContent="Sending...";
+msg.style.color="black";
+
+const data={
+name:e.target.name.value,
+email:e.target.email.value,
+message:e.target.message.value
+};
+
+try{
+const res=await fetch("/send-email",{
+method:"POST",
+headers:{ "Content-Type":"application/json" },
+body:JSON.stringify(data)
+});
+
+const result=await res.json();
+
+if(result.success){
+msg.textContent="Message sent successfully ✔";
+msg.style.color="green";
+e.target.reset();
+}else{
+msg.textContent="Failed to send ❌";
+msg.style.color="red";
+}
+
+}catch{
+msg.textContent="Server not running ❌";
+msg.style.color="red";
+}
+});
+</script>
+
+</body>
+</html>

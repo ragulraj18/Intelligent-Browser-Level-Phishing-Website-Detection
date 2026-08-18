@@ -1,0 +1,19 @@
+{
+  "name": "phising-web",
+  "version": "1.0.0",
+  "description": "PhishGuard Final Year Project",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0",
+    "nodemailer": "^6.9.14"
+  }
+}

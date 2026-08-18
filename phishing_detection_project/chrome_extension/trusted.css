@@ -1,0 +1,245 @@
+/* ===============================
+   ROOT
+================================ */
+:root {
+  --bg-main: #020617;
+  --bg-card: rgba(11,18,32,0.75);
+
+  --border-soft: #1e293b;
+  --border-strong: #334155;
+
+  --text-primary: #e5e7eb;
+  --text-muted: #94a3b8;
+
+  --blue: #3b82f6;
+  --blue-glow: rgba(59,130,246,0.3);
+
+  --green: #22c55e;
+  --red: #ef4444;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+/* ===============================
+   BASE
+================================ */
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617 70%);
+  color: var(--text-primary);
+}
+
+/* ===============================
+   CENTER LAYOUT
+================================ */
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ===============================
+   CARD
+================================ */
+.card {
+  width: 500px;
+  max-width: 100%;
+  padding: 30px;
+  border-radius: var(--radius-lg);
+
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255,255,255,0.05);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.6);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===============================
+   HEADER
+================================ */
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ===============================
+   CONTROLS
+================================ */
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 14px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* INPUTS */
+input,
+select {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #020617;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-glow);
+}
+
+/* ===============================
+   LIST
+================================ */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ===============================
+   ITEM
+================================ */
+li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+
+  padding: 16px;
+  border-radius: var(--radius-md);
+
+  background: rgba(2,6,23,0.7);
+  border: 1px solid var(--border-soft);
+
+  transition: all 0.25s ease;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: 0 10px 30px rgba(59,130,246,0.15);
+}
+
+/* CHECK ICON */
+li::before {
+  content: "✔";
+  color: var(--green);
+  font-weight: bold;
+}
+
+/* SITE INFO */
+.site-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.domain {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   BUTTON
+================================ */
+button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: none;
+
+  background: linear-gradient(180deg, #ef4444, #b91c1c);
+  color: white;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px) scale(1.03);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 18px rgba(239,68,68,0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ===============================
+   EMPTY STATE
+================================ */
+.empty {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #86efac;
+
+  background: rgba(34,197,94,0.1);
+  border-radius: var(--radius-md);
+  border: 1px dashed #16a34a;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 500px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
